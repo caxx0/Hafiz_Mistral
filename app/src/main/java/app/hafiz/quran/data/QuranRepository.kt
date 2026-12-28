@@ -164,6 +164,29 @@ class QuranRepository(context: Context) {
         return updated.points
     }
 
+    suspend fun challengeProgress(profileId: Long, date: LocalDate = LocalDate.now()): app.hafiz.quran.domain.ChallengeProgress {
+        val record = db.progressDao().dayRecord(profileId, date.toEpochDay()) ?: return app.hafiz.quran.domain.ChallengeProgress(0, 0, 0)
+        val rewarded = parseRewarded(record.rewardedJson)
+        fun count(type: ActionType) = rewarded.count { it.second == type && it.first != "COFFRE" }
+        return app.hafiz.quran.domain.ChallengeProgress(
+            read = count(ActionType.READ_OR_LISTEN),
+            learn = count(ActionType.LEARN),
+            review = count(ActionType.REVIEW),
+        )
+    }
+
+    suspend fun chestClaimed(profileId: Long, date: LocalDate = LocalDate.now()): Boolean {
+        val record = db.progressDao().dayRecord(profileId, date.toEpochDay()) ?: return false
+        return parseRewarded(record.rewardedJson).contains("COFFRE" to ActionType.CHEST)
+    }
+
+    suspend fun claimChest(profileId: Long, date: LocalDate = LocalDate.now()): Boolean {
+        if (chestClaimed(profileId, date)) return false
+        if (!challengeProgress(profileId, date).allDone) return false
+        recordAction(profileId, "COFFRE", ActionType.CHEST, date)
+        return true
+    }
+
     suspend fun dailyPoints(profileId: Long, date: LocalDate): Int {
         val record = db.progressDao().dayRecord(profileId, date.toEpochDay()) ?: return 0
         return parseRewarded(record.rewardedJson).sumOf { Points.valueOf(it.second) }

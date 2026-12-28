@@ -178,6 +178,9 @@ fun SettingsScreen(viewModel: AppViewModel = viewModel()) {
     val reminderTime by viewModel.settings.reminderTime.collectAsState(initial = null)
     var showTimePicker by remember { mutableStateOf(false) }
     var backupText by remember { mutableStateOf<String?>(null) }
+    val notificationPermission = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission(),
+    ) { }
 
     val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri: Uri? ->
         if (uri != null) {
@@ -249,7 +252,12 @@ fun SettingsScreen(viewModel: AppViewModel = viewModel()) {
             modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
         )
         ReliefButton(
-            onClick = { scope.launch { viewModel.settings.setReminderTime(null) } },
+            onClick = {
+                scope.launch {
+                    viewModel.settings.setReminderTime(null)
+                    app.hafiz.quran.services.ReminderScheduler.schedule(context, null)
+                }
+            },
             text = androidx.compose.ui.res.stringResource(R.string.settings_reminder_off),
             modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
             containerColor = MaterialTheme.colorScheme.surfaceVariant,
@@ -286,10 +294,13 @@ fun SettingsScreen(viewModel: AppViewModel = viewModel()) {
                 TimePicker(state = state)
                 ReliefButton(
                     onClick = {
+                        val time = java.time.LocalTime.of(state.hour, state.minute)
                         scope.launch {
-                            viewModel.settings.setReminderTime(
-                                java.time.LocalTime.of(state.hour, state.minute),
-                            )
+                            viewModel.settings.setReminderTime(time)
+                            app.hafiz.quran.services.ReminderScheduler.schedule(context, time)
+                        }
+                        if (android.os.Build.VERSION.SDK_INT >= 33) {
+                            notificationPermission.launch(android.Manifest.permission.POST_NOTIFICATIONS)
                         }
                         showTimePicker = false
                     },

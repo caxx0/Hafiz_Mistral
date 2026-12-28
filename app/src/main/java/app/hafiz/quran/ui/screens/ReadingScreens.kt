@@ -118,6 +118,9 @@ fun ReaderScreen(
     juz: Int? = null,
     onListen: () -> Unit,
     onMemorize: () -> Unit,
+    onRecord: () -> Unit = {},
+    onLoop: () -> Unit = {},
+    onEar: () -> Unit = {},
     viewModel: AppViewModel = viewModel(),
 ) {
     val profile by viewModel.activeProfile.collectAsState()
@@ -215,6 +218,29 @@ fun ReaderScreen(
             androidx.compose.material3.Button(onClick = onMemorize, modifier = Modifier.weight(1f)) {
                 Text(androidx.compose.ui.res.stringResource(R.string.reader_memorize))
             }
+        }
+        Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            app.hafiz.quran.ui.ReliefButton(
+                onClick = onRecord,
+                text = "🎙️ ${androidx.compose.ui.res.stringResource(R.string.reader_record)}",
+                modifier = Modifier.weight(1f),
+                containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            app.hafiz.quran.ui.ReliefButton(
+                onClick = onLoop,
+                text = "🔁 ${androidx.compose.ui.res.stringResource(R.string.memorize_loop)}",
+                modifier = Modifier.weight(1f),
+                containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            app.hafiz.quran.ui.ReliefButton(
+                onClick = onEar,
+                text = "👂 ${androidx.compose.ui.res.stringResource(R.string.memorize_ear)}",
+                modifier = Modifier.weight(1f),
+                containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }

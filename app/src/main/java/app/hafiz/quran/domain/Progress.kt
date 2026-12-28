@@ -2,18 +2,27 @@ package app.hafiz.quran.domain
 
 import java.time.LocalDate
 
-enum class ActionType { READ_OR_LISTEN, LEARN, REVIEW }
+enum class ActionType { READ_OR_LISTEN, LEARN, REVIEW, CHEST }
 
 object Points {
     const val READ_OR_LISTEN = 1
     const val LEARN = 10
     const val REVIEW = 5
+    const val CHEST = 20
 
     fun valueOf(type: ActionType): Int = when (type) {
         ActionType.READ_OR_LISTEN -> READ_OR_LISTEN
         ActionType.LEARN -> LEARN
         ActionType.REVIEW -> REVIEW
+        ActionType.CHEST -> CHEST
     }
+}
+
+data class ChallengeProgress(val read: Int, val learn: Int, val review: Int) {
+    val readDone get() = read >= 5
+    val learnDone get() = learn >= 3
+    val reviewDone get() = review >= 3
+    val allDone get() = readDone && learnDone && reviewDone
 }
 
 data class DayRecord(

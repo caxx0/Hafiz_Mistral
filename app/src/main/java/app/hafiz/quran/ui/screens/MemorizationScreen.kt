@@ -98,11 +98,13 @@ fun MemorizationScreen(
     }
 
     if (current.step == SessionStep.DONE) {
-        Column(
-            modifier = Modifier.fillMaxSize().padding(24.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
-        ) {
+        androidx.compose.foundation.layout.Box(modifier = Modifier.fillMaxSize()) {
+            app.hafiz.quran.ui.Confetti(modifier = Modifier.fillMaxSize())
+            Column(
+                modifier = Modifier.fillMaxSize().padding(24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center,
+            ) {
             Mascot(
                 guide = profile?.guide ?: app.hafiz.quran.domain.Guide.GIRL,
                 modifier = Modifier.size(160.dp),
@@ -115,11 +117,12 @@ fun MemorizationScreen(
                 modifier = Modifier.padding(vertical = 16.dp),
             )
             Text(text = androidx.compose.ui.res.stringResource(R.string.memorize_done_message))
-            ReliefButton(
-                onClick = onBack,
-                text = androidx.compose.ui.res.stringResource(R.string.common_back),
-                modifier = Modifier.fillMaxWidth().padding(top = 24.dp),
-            )
+                ReliefButton(
+                    onClick = onBack,
+                    text = androidx.compose.ui.res.stringResource(R.string.common_back),
+                    modifier = Modifier.fillMaxWidth().padding(top = 24.dp),
+                )
+            }
         }
         return
     }

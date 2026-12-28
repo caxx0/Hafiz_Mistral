@@ -1,14 +1,19 @@
 # Hafiz — board des écrans
 
-1. **Onboarding** (3 écrans sans défilement) : choix de la langue → choix du guide (mascotte fille/garçon) → prénom. `OnboardingScreen`.
-2. **Profils** : liste des profils (8 max), création avec prénom/guide/code PIN facultatif, saisie du PIN. `ProfilesScreen`.
-3. **Accueil** : salutation, mascotte animée, points, série de jours, objectif quotidien, défis du jour, accès aux fonctions. `HomeScreen`.
-4. **Sourates / Juz'** : liste des 114 sourates ou des 30 juz'. `SurahListScreen`.
-5. **Lecture** : versets arabes (taille 85–140 %), traduction et phonétique activables, marque-page par verset, boutons Écouter/Mémoriser. `ReaderScreen`.
-6. **Écoute** : lecteur verset par verset, play/pause, précédent/suivant, vitesses 0,75×/1×/1,25×, choix du récitateur, téléchargement/suppression hors connexion, notification en arrière-plan. `PlayerScreen` + `AudioPlayerService`.
-7. **Mémorisation** : choix de la longueur de séance, étapes écouter, mots cachés, verset suivant, ordre des mots, récitation, auto-évaluation, écran de fin avec mascotte célébrante. `MemorizationScreen`.
-8. **Progrès** : niveau, points, série, badges, jardin Jannah (rivière, arbres, fleurs, papillons) qui grandit. `ProgressScreen`.
-9. **Famille** : objectif de la semaine, points par profil, barrière parentale (calcul), résumé parents, suppression de profil. `FamilyScreen`.
-10. **Réglages** : 10 thèmes, rappel quotidien, export/import de sauvegarde, sources et crédits. `SettingsScreen`.
+Navigation basse (Accueil, Sourates, Progrès, Famille, Réglages) sur les écrans principaux. Thème et langue appliqués depuis le profil actif.
 
-Navigation : `MainActivity` (NavHost Compose). Thème et langue appliqués depuis le profil actif.
+1. **Onboarding** (3 écrans) : langue → guide → prénom. `OnboardingScreen`.
+2. **Profils** : liste, création (prénom/guide/PIN), saisie du PIN. `ProfilesScreen`.
+3. **Accueil** : salutation, mascotte, carte objectif (barre + choix 5/10/20), stats, défis avec progression, coffre à points, actions rapides. `HomeScreen`.
+4. **Sourates / Juz'** : 114 sourates ou 30 juz'. `SurahListScreen`.
+5. **Lecture** : versets (taille 85–140 %), traduction/phonétique, marque-pages, boutons Écouter / Mémoriser / Enregistrer / Boucle / Oreille. `ReaderScreen`.
+6. **Écoute** : lecteur verset par verset, vitesses, récitateurs, téléchargement hors connexion, notification. `PlayerScreen` + `AudioPlayerService`.
+7. **Mémorisation** : longueur de séance, étapes guidées, auto-évaluation, confettis en fin. `MemorizationScreen`.
+8. **Enregistrement vocal** : enregistrer / réécouter / effacer (fichier effacé à la fermeture). `RecorderScreen`.
+9. **Répétition en boucle** : passage (départ + nombre de versets ≤ 20), répétitions, arrêt auto par durée. `LoopScreen`.
+10. **Exercice à l'oreille** : écouter un verset, choisir le suivant, score. `EarScreen`.
+11. **Progrès** : stats, badges, **jardin Jannah animé**. `ProgressScreen` + `JannahGarden`.
+12. **Famille** : objectif semaine, résumé parents (barrière de calcul), suppression. `FamilyScreen`.
+13. **Réglages** : 10 thèmes, rappel quotidien (heure + permission), export/import sauvegarde, sources. `SettingsScreen`.
+
+Systèmes annexes : `ReminderScheduler`/`ReminderReceiver` (rappel planifié), `ReminderWidgetProvider` et `ProgressWidgetProvider` (2 widgets redimensionnables).
