@@ -29,12 +29,14 @@ fun JannahGarden(
     modifier: Modifier = Modifier,
 ) {
     val level = Levels.levelFor(stats.totalPoints)
-    val transition = rememberInfiniteTransition()
-    val t by transition.animateFloat(
-        initialValue = 0f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(tween(24_000, easing = LinearEasing)),
-    )
+    val t = if (animationsDisabledForTest()) 0.5f else {
+        val transition = rememberInfiniteTransition()
+        transition.animateFloat(
+            initialValue = 0f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(tween(24_000, easing = LinearEasing)),
+        ).value
+    }
 
     Canvas(modifier = modifier) {
         val w = size.width

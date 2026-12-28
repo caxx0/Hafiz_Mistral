@@ -230,12 +230,14 @@ fun Confetti(modifier: Modifier = Modifier, pieceCount: Int = 36) {
             )
         }
     }
-    val transition = rememberInfiniteTransition()
-    val t by transition.animateFloat(
-        initialValue = 0f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(tween(4000, easing = LinearEasing)),
-    )
+    val t = if (animationsDisabledForTest()) 0.5f else {
+        val transition = rememberInfiniteTransition()
+        transition.animateFloat(
+            initialValue = 0f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(tween(4000, easing = LinearEasing)),
+        ).value
+    }
     androidx.compose.foundation.Canvas(modifier = modifier) {
         pieces.forEach { piece ->
             val progress = (piece.offset + t * piece.speed) % 1f

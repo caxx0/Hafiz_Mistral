@@ -54,27 +54,30 @@ fun Mascot(
     modifier: Modifier = Modifier,
     celebrating: Boolean = false,
 ) {
-    val reduced = rememberReducedMotion()
-    val transition = rememberInfiniteTransition()
-    val waveAnimation = transition.animateFloat(
-        initialValue = -18f,
-        targetValue = 18f,
-        animationSpec = infiniteRepeatable(tween(450), RepeatMode.Reverse),
-    )
-    val blinkAnimation = transition.animateFloat(
-        initialValue = 1f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(
-            keyframes {
-                durationMillis = 3200
-                1f at 0
-                0.08f at 3050
-                1f at 3200
-            },
-        ),
-    )
-    val wave = if (reduced) 0f else waveAnimation.value
-    val blink = if (reduced) 1f else blinkAnimation.value
+    val reduced = rememberReducedMotion() || animationsDisabledForTest()
+    val wave = if (reduced) 0f else {
+        val transition = rememberInfiniteTransition()
+        transition.animateFloat(
+            initialValue = -18f,
+            targetValue = 18f,
+            animationSpec = infiniteRepeatable(tween(450), RepeatMode.Reverse),
+        ).value
+    }
+    val blink = if (reduced) 1f else {
+        val transition = rememberInfiniteTransition()
+        transition.animateFloat(
+            initialValue = 1f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(
+                keyframes {
+                    durationMillis = 3200
+                    1f at 0
+                    0.08f at 3050
+                    1f at 3200
+                },
+            ),
+        ).value
+    }
 
     val bodyColor = if (guide == Guide.GIRL) Color(0xFFFFB3C6) else Color(0xFF90CAF9)
     val hairColor = if (guide == Guide.GIRL) Color(0xFF6D4C41) else Color(0xFF4E342E)
