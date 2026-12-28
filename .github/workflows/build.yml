@@ -18,9 +18,11 @@ jobs:
 
       - uses: android-actions/setup-android@v3
 
-      - uses: gradle/gradle-build-action@v4
-        with:
-          arguments: :app:testDebugUnitTest :app:assembleDebug
+      - name: Rendre gradlew executable
+        run: chmod +x gradlew
+
+      - name: Tests unitaires et APK de test
+        run: ./gradlew :app:testDebugUnitTest :app:assembleDebug --console=plain
 
       - name: Upload APK de test
         uses: actions/upload-artifact@v4
