@@ -12,6 +12,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -118,6 +119,31 @@ class ScreenshotTest {
                         }
                         Mascot(guide = Guide.GIRL, modifier = Modifier.size(150.dp), celebrating = true)
                     }
+                }
+            }
+        }
+    }
+
+    @Test
+    fun icone_app() {
+        captureRoboImage(filePath = "build/screenshots/07-icone.png") {
+            HafizTheme(ThemeId.LIGHT) {
+                Box(
+                    modifier = Modifier
+                        .size(220.dp)
+                        .padding(10.dp)
+                        .clip(RoundedCornerShape(48.dp)),
+                ) {
+                    androidx.compose.foundation.Image(
+                        painter = androidx.compose.ui.res.painterResource(R.drawable.ic_launcher_background),
+                        contentDescription = null,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                    androidx.compose.foundation.Image(
+                        painter = androidx.compose.ui.res.painterResource(R.drawable.ic_launcher_foreground),
+                        contentDescription = null,
+                        modifier = Modifier.fillMaxSize(),
+                    )
                 }
             }
         }
