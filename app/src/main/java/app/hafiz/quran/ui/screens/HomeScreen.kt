@@ -1,6 +1,8 @@
 package app.hafiz.quran.ui.screens
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -22,7 +24,10 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -82,24 +87,41 @@ fun HomeScreen(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(24.dp))
+                .background(
+                    Brush.linearGradient(
+                        listOf(
+                            MaterialTheme.colorScheme.primary,
+                            MaterialTheme.colorScheme.primaryContainer,
+                        ),
+                    ),
+                )
+                .padding(16.dp),
         ) {
-            Text(
-                text = "${androidx.compose.ui.res.stringResource(R.string.home_greeting)} ${profile?.firstName ?: ""}!",
-                style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.Bold,
-            )
-            PointsChip(totalPoints)
+            Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Text(
+                        text = "${androidx.compose.ui.res.stringResource(R.string.home_greeting)} ${profile?.firstName ?: ""}!",
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onPrimary,
+                    )
+                    PointsChip(totalPoints)
+                }
+                Mascot(
+                    guide = profile?.guide ?: Guide.GIRL,
+                    modifier = Modifier.size(150.dp).padding(vertical = 4.dp),
+                    celebrating = points >= dailyGoal.points,
+                )
+            }
         }
-
-        Mascot(
-            guide = profile?.guide ?: Guide.GIRL,
-            modifier = Modifier.size(150.dp).padding(vertical = 4.dp),
-            celebrating = points >= dailyGoal.points,
-        )
 
         SectionCard {
             GoalProgressBar(current = points, goal = dailyGoal.points)

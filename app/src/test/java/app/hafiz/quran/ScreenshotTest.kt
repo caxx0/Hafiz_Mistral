@@ -1,12 +1,22 @@
 package app.hafiz.quran
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.hafiz.quran.domain.Guide
 import app.hafiz.quran.domain.Stats
@@ -69,6 +79,46 @@ class ScreenshotTest {
         captureRoboImage(filePath = "build/screenshots/04-jardin-debutant.png") {
             HafizTheme(ThemeId.LIGHT) {
                 JannahGarden(stats = Stats(), badgesCount = 0, modifier = Modifier.size(411.dp, 240.dp))
+            }
+        }
+    }
+
+    @Test
+    fun accueil_header() {
+        captureRoboImage(filePath = "build/screenshots/06-accueil-header.png") {
+            HafizTheme(ThemeId.LIGHT) {
+                Box(
+                    modifier = Modifier
+                        .size(411.dp, 330.dp)
+                        .padding(16.dp)
+                        .clip(RoundedCornerShape(24.dp))
+                        .background(
+                            Brush.linearGradient(
+                                listOf(Color(0xFF58A700), Color(0xFFD7F5C4)),
+                            ),
+                        )
+                        .padding(16.dp),
+                ) {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                        ) {
+                            Text(
+                                text = "Bonjour Ali !",
+                                color = Color.White,
+                                fontWeight = FontWeight.Bold,
+                                style = MaterialTheme.typography.headlineSmall,
+                            )
+                            app.hafiz.quran.ui.PointsChip(320)
+                        }
+                        Mascot(guide = Guide.GIRL, modifier = Modifier.size(150.dp), celebrating = true)
+                    }
+                }
             }
         }
     }
