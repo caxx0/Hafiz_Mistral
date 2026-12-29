@@ -21,7 +21,7 @@ Application Android native (Kotlin + Jetpack Compose / Material 3) pour lire et 
 ## Ressources externes (libres de droits)
 
 - **Polices** : Poppins (UI) et Amiri Quran (texte arabe), Google Fonts, licence OFL — `app/src/main/res/font/`.
-- **Icônes** : Material Design Iconsvia Iconify, converties en VectorDrawable Android — `app/src/main/res/drawable/ic_*.xml` (barre de navigation, boutons, défis, marque-pages).
+- **Icônes** : Material Design Icons via Iconify, converties en VectorDrawable Android — `app/src/main/res/drawable/ic_*.xml` (barre de navigation, boutons, défis, marque-pages).
 - **Animations Lottie** (LottieFiles, Lottie Simple License) avec `lottie-compose` : confettis de célébration en fin de séance de mémorisation et feux d'artifice quand l'objectif quotidien est atteint — `app/src/main/res/raw/`.
 
 ## Données coraniques
