@@ -4,6 +4,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -269,13 +270,17 @@ private fun VerseCard(
                     color = MaterialTheme.colorScheme.primary,
                 )
                 androidx.compose.foundation.layout.Spacer(modifier = Modifier.weight(1f))
-                Text(
-                    text = if (bookmarked) "🔖" else "📑",
-                    modifier = Modifier.clickable { onBookmark() },
+                androidx.compose.material3.Icon(
+                    painter = androidx.compose.ui.res.painterResource(R.drawable.ic_bookmark),
+                    contentDescription = null,
+                    tint = if (bookmarked) MaterialTheme.colorScheme.primary
+                    else MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(20.dp).clickable { onBookmark() },
                 )
             }
             Text(
                 text = verse.arabic,
+                fontFamily = app.hafiz.quran.ui.theme.AmiriQuran,
                 fontSize = (28 * textScale).sp,
                 textAlign = TextAlign.Right,
                 modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),

@@ -285,6 +285,11 @@ fun SettingsScreen(viewModel: AppViewModel = viewModel()) {
             style = MaterialTheme.typography.bodySmall,
             modifier = Modifier.padding(top = 4.dp),
         )
+        Text(
+            text = androidx.compose.ui.res.stringResource(R.string.external_credits),
+            style = MaterialTheme.typography.bodySmall,
+            modifier = Modifier.padding(top = 4.dp),
+        )
     }
 
     if (showTimePicker) {

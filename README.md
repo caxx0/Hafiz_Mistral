@@ -18,6 +18,12 @@ Application Android native (Kotlin + Jetpack Compose / Material 3) pour lire et 
 - **Réglages** : 10 thèmes, rappel (heure + permission notification), export/import de sauvegarde JSON avec fusion sans perte, sources et crédits.
 - **36 tests unitaires** des règles métier.
 
+## Ressources externes (libres de droits)
+
+- **Polices** : Poppins (UI) et Amiri Quran (texte arabe), Google Fonts, licence OFL — `app/src/main/res/font/`.
+- **Icônes** : Material Design Iconsvia Iconify, converties en VectorDrawable Android — `app/src/main/res/drawable/ic_*.xml` (barre de navigation, boutons, défis, marque-pages).
+- **Animations Lottie** (LottieFiles, Lottie Simple License) avec `lottie-compose` : confettis de célébration en fin de séance de mémorisation et feux d'artifice quand l'objectif quotidien est atteint — `app/src/main/res/raw/`.
+
 ## Données coraniques
 
 API Quran.com (texte othmani), traductions identifiants 20 (Saheeh International), 31 (Hamidullah), 77 (Diyanet İşleri), translittération : collection publique `arynzo/quran-english-transliterations-json`. Vérifié : **114 sourates, 6 236 versets** par texte. Rien d'inventé ni modifié.

@@ -134,5 +134,6 @@
     <string name="widget_progress_label">Hafiz ilerleme</string>
     <string name="memorize_loop">Tekrarlı yineleme</string>
     <string name="memorize_ear">Kulak egzersizi</string>
+    <string name="external_credits">Yazı tipleri: Poppins ve Amiri Quran (Google Fonts, OFL lisansı). İkonlar: Iconify üzerinden Material Design Icons. Lottie animasyonları: LottieFiles (Lottie Simple License).</string>
     <string name="sources_text">Kur\'an metni: Quran.com API (Uthmani metni). Çeviriler: Saheeh International (en), Muhammad Hamidullah (fr), Diyanet İşleri (tr). Söyleyiş: quran-english-transliterations-json koleksiyonu. Kâriler: El-Husarı (quranicaudio.com), Şuayri (quran.foundation). Yayınlanmadan önce haklar kontrol edilmelidir.</string>
 </resources>

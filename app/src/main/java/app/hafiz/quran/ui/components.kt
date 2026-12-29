@@ -8,12 +8,6 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.EmojiEvents
-import androidx.compose.material.icons.filled.Group
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.MenuBook
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -25,6 +19,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -41,6 +39,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -59,7 +58,9 @@ fun ReliefButton(
     enabled: Boolean = true,
     containerColor: Color = MaterialTheme.colorScheme.primary,
     contentColor: Color = MaterialTheme.colorScheme.onPrimary,
+    iconRes: Int? = null,
 ) {
+    val textColor = if (enabled) contentColor else MaterialTheme.colorScheme.surfaceVariant
     Box(
         modifier = modifier
             .clip(RoundedCornerShape(16.dp))
@@ -72,16 +73,28 @@ fun ReliefButton(
             shape = RoundedCornerShape(16.dp),
             modifier = Modifier.fillMaxWidth(),
         ) {
-            Text(
-                text = text,
-                color = if (enabled) contentColor else MaterialTheme.colorScheme.surfaceVariant,
-                fontWeight = FontWeight.Bold,
-                fontSize = 16.sp,
-                textAlign = TextAlign.Center,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 14.dp),
-            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center,
+                modifier = Modifier.fillMaxWidth().padding(vertical = 14.dp),
+            ) {
+                if (iconRes != null) {
+                    Icon(
+                        painter = painterResource(iconRes),
+                        contentDescription = null,
+                        tint = textColor,
+                        modifier = Modifier.size(20.dp),
+                    )
+                    Spacer(Modifier.width(8.dp))
+                }
+                Text(
+                    text = text,
+                    color = textColor,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 16.sp,
+                    textAlign = TextAlign.Center,
+                )
+            }
         }
     }
 }
@@ -255,7 +268,7 @@ fun Confetti(modifier: Modifier = Modifier, pieceCount: Int = 36) {
     }
 }
 
-data class NavItem(val route: String, val labelKey: Int, val icon: androidx.compose.ui.graphics.vector.ImageVector)
+data class NavItem(val route: String, val labelKey: Int, val iconRes: Int)
 
 @Composable
 fun BottomNavBar(
@@ -265,11 +278,11 @@ fun BottomNavBar(
 ) {
     val items = remember {
         listOf(
-            NavItem("home", R.string.nav_home, Icons.Filled.Home),
-            NavItem("surahs", R.string.nav_surahs, Icons.Filled.MenuBook),
-            NavItem("progress", R.string.nav_progress, Icons.Filled.EmojiEvents),
-            NavItem("family", R.string.nav_family, Icons.Filled.Group),
-            NavItem("settings", R.string.nav_settings, Icons.Filled.Settings),
+            NavItem("home", R.string.nav_home, R.drawable.ic_nav_home),
+            NavItem("surahs", R.string.nav_surahs, R.drawable.ic_nav_book),
+            NavItem("progress", R.string.nav_progress, R.drawable.ic_nav_trophy),
+            NavItem("family", R.string.nav_family, R.drawable.ic_nav_group),
+            NavItem("settings", R.string.nav_settings, R.drawable.ic_nav_settings),
         )
     }
     NavigationBar(modifier = modifier, containerColor = MaterialTheme.colorScheme.surface) {
@@ -278,8 +291,8 @@ fun BottomNavBar(
                 selected = currentRoute == item.route,
                 onClick = { onNavigate(item.route) },
                 icon = {
-                    androidx.compose.material3.Icon(
-                        imageVector = item.icon,
+                    Icon(
+                        painter = painterResource(item.iconRes),
                         contentDescription = stringResource(item.labelKey),
                     )
                 },

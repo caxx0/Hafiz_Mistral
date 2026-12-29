@@ -99,7 +99,7 @@ fun MemorizationScreen(
 
     if (current.step == SessionStep.DONE) {
         androidx.compose.foundation.layout.Box(modifier = Modifier.fillMaxSize()) {
-            app.hafiz.quran.ui.Confetti(modifier = Modifier.fillMaxSize())
+            app.hafiz.quran.ui.LottieConfetti(modifier = Modifier.fillMaxSize())
             Column(
                 modifier = Modifier.fillMaxSize().padding(24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -141,6 +141,7 @@ fun MemorizationScreen(
             SessionStep.LISTEN -> {
                 Text(
                     text = verse.arabic,
+                    fontFamily = app.hafiz.quran.ui.theme.AmiriQuran,
                     fontSize = 26.sp,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.padding(vertical = 24.dp),
@@ -160,6 +161,7 @@ fun MemorizationScreen(
                 }
                 Text(
                     text = words.joinToString(" "),
+                    fontFamily = app.hafiz.quran.ui.theme.AmiriQuran,
                     fontSize = 24.sp,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.padding(vertical = 24.dp),
@@ -231,7 +233,7 @@ fun MemorizationScreen(
             }
             SessionStep.RECITE -> {
                 Text(androidx.compose.ui.res.stringResource(R.string.memorize_recite))
-                Text(verse.arabic, fontSize = 24.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(vertical = 16.dp))
+                Text(verse.arabic, fontFamily = app.hafiz.quran.ui.theme.AmiriQuran, fontSize = 24.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(vertical = 16.dp))
                 ReliefButton(
                     onClick = { current.reciteDone(); tick += 1 },
                     text = androidx.compose.ui.res.stringResource(R.string.memorize_recite),

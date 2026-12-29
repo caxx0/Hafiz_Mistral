@@ -121,6 +121,13 @@ fun HomeScreen(
                     celebrating = points >= dailyGoal.points,
                 )
             }
+            if (points >= dailyGoal.points) {
+                app.hafiz.quran.ui.LottieFireworks(
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .size(120.dp),
+                )
+            }
         }
 
         SectionCard {
@@ -166,9 +173,9 @@ fun HomeScreen(
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
             )
-            ChallengeRow("📖", androidx.compose.ui.res.stringResource(R.string.challenge_read5), challenges.read, 5)
-            ChallengeRow("🧠", androidx.compose.ui.res.stringResource(R.string.challenge_learn3), challenges.learn, 3)
-            ChallengeRow("🔁", androidx.compose.ui.res.stringResource(R.string.challenge_review3), challenges.review, 3)
+            ChallengeRow(R.drawable.ic_book_open, androidx.compose.ui.res.stringResource(R.string.challenge_read5), challenges.read, 5)
+            ChallengeRow(R.drawable.ic_brain, androidx.compose.ui.res.stringResource(R.string.challenge_learn3), challenges.learn, 3)
+            ChallengeRow(R.drawable.ic_repeat, androidx.compose.ui.res.stringResource(R.string.challenge_review3), challenges.review, 3)
             ReliefButton(
                 onClick = {
                     profile?.id?.let { id ->
@@ -179,6 +186,7 @@ fun HomeScreen(
                         }
                     }
                 },
+                iconRes = R.drawable.ic_gift,
                 enabled = challenges.allDone && !chestClaimed,
                 text = if (chestClaimed) androidx.compose.ui.res.stringResource(R.string.chest_claimed)
                 else androidx.compose.ui.res.stringResource(R.string.chest_claim),
@@ -192,22 +200,26 @@ fun HomeScreen(
 
         ReliefButton(
             onClick = onRead,
-            text = "📖 ${androidx.compose.ui.res.stringResource(R.string.home_read)}",
+            iconRes = R.drawable.ic_book_open,
+            text = androidx.compose.ui.res.stringResource(R.string.home_read),
             modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
         )
         ReliefButton(
             onClick = onListen,
-            text = "🎧 ${androidx.compose.ui.res.stringResource(R.string.home_listen)}",
+            iconRes = R.drawable.ic_headset,
+            text = androidx.compose.ui.res.stringResource(R.string.home_listen),
             modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
         )
         ReliefButton(
             onClick = onMemorize,
-            text = "🧠 ${androidx.compose.ui.res.stringResource(R.string.home_memorize)}",
+            iconRes = R.drawable.ic_brain,
+            text = androidx.compose.ui.res.stringResource(R.string.home_memorize),
             modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
         )
         ReliefButton(
             onClick = onProgress,
-            text = "🏆 ${androidx.compose.ui.res.stringResource(R.string.home_progress)}",
+            iconRes = R.drawable.ic_nav_trophy,
+            text = androidx.compose.ui.res.stringResource(R.string.home_progress),
             modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
             containerColor = MaterialTheme.colorScheme.surfaceVariant,
             contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -216,13 +228,18 @@ fun HomeScreen(
 }
 
 @Composable
-private fun ChallengeRow(icon: String, label: String, current: Int, target: Int) {
+private fun ChallengeRow(iconRes: Int, label: String, current: Int, target: Int) {
     val done = current >= target
     Row(
         modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(icon, fontSize = 20.sp)
+        androidx.compose.material3.Icon(
+            painter = androidx.compose.ui.res.painterResource(iconRes),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.size(20.dp),
+        )
         Column(modifier = Modifier.padding(horizontal = 10.dp).weight(1f)) {
             Text(label, fontWeight = if (done) FontWeight.Bold else FontWeight.Normal)
             androidx.compose.material3.LinearProgressIndicator(

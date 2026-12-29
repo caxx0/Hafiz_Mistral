@@ -289,6 +289,7 @@ fun LoopScreen(surahId: Int, viewModel: AppViewModel = viewModel()) {
             passage.forEach { verse ->
                 Text(
                     text = verse.arabic,
+                    fontFamily = app.hafiz.quran.ui.theme.AmiriQuran,
                     fontSize = 22.sp,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),

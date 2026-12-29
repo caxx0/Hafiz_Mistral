@@ -134,5 +134,6 @@
     <string name="widget_progress_label">Progression Hafiz</string>
     <string name="memorize_loop">Répéter en boucle</string>
     <string name="memorize_ear">Exercice à l\'oreille</string>
+    <string name="external_credits">Polices : Poppins et Amiri Quran (Google Fonts, licence OFL). Icônes : Material Design Icons via Iconify. Animations Lottie : LottieFiles (Lottie Simple License).</string>
     <string name="sources_text">Texte coranique : API Quran.com (texte othmani). Traductions : Saheeh International (en), Muhammad Hamidullah (fr), Diyanet İşleri (tr). Translittération : collection quran-english-transliterations-json. Récitateurs : Al-Husary (quranicaudio.com), Ash-Shuraim (quran.foundation). Droits à vérifier avant publication.</string>
 </resources>

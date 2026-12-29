@@ -112,6 +112,7 @@ fun PlayerScreen(
         if (verses.isNotEmpty()) {
             Text(
                 text = verses[currentIndex.coerceAtMost(verses.lastIndex)].arabic,
+                fontFamily = app.hafiz.quran.ui.theme.AmiriQuran,
                 fontSize = 24.sp,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(vertical = 8.dp),

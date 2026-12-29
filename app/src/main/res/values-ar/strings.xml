@@ -134,5 +134,6 @@
     <string name="widget_progress_label">تقدم حافظ</string>
     <string name="memorize_loop">تكرار متكرر</string>
     <string name="memorize_ear">تمرين الأذن</string>
+    <string name="external_credits">الخطوط: Poppins و Amiri Quran (Google Fonts، رخصة OFL). الأيقونات: Material Design Icons عبر Iconify. حركات Lottie: LottieFiles (Lottie Simple License).</string>
     <string name="sources_text">نص القرآن: واجهة Quran.com API (النص العثماني). الترجمات: Saheeh International (الإنجليزية)، Muhammad Hamidullah (الفرنسية)، Diyanet İşleri (التركية). التحويل الصوتي: مجموعة quran-english-transliterations-json. المقرئون: الحصري (quranicaudio.com)، الشريم (quran.foundation). الحقوق يجب التحقق منها قبل النشر.</string>
 </resources>
